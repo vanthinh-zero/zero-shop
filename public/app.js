@@ -1,124 +1,182 @@
-const $ = (sel) => document.querySelector(sel);
-const money = (n) => n.toLocaleString('vi-VN') + '₫';
+document.documentElement.classList.add('js');
 
-const shapes = {
-  lantern: '<path d="M160 20v35"/><ellipse cx="160" cy="105" rx="45" ry="50"/><path d="M135 60h50M135 152h50M160 155v30"/>',
-  planet: '<circle cx="160" cy="100" r="48"/><ellipse cx="160" cy="100" rx="95" ry="22" transform="rotate(-18 160 100)"/>',
-  bowl: '<path d="M80 100h160c0 45-35 70-80 70s-80-25-80-70z"/><path d="M130 80c-15-20 15-25 0-50M165 80c-15-20 15-25 0-50M200 80c-15-20 15-25 0-50"/>',
-  wave: '<path d="M20 120q35-35 70 0t70 0 70 0 70 0M20 155q35-35 70 0t70 0 70 0 70 0M110 80h90l25-30h-80z"/>',
-  blade: '<path d="M90 170L230 30l-25 75-90 80zM80 130l60 55M65 185l30-28"/>',
-  tree: '<path d="M160 185v-70M160 140l-30-25M160 128l30-25"/><circle cx="160" cy="75" r="55"/>',
-};
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const money = (n) => `${n.toLocaleString('vi-VN')}₫`;
 
-function cover({ art, colors: [bg, ink] }) {
-  const box = document.createElement('div');
-  box.className = 'cover';
-  box.innerHTML = `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="${bg}"/><g fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${shapes[art]}</g></svg>`;
-  return box;
-}
+const dialog = $('#cart');
+const form = $('#checkout');
+const message = $('#message');
+const catalog = new Map();
+let cart = new Set(readStored());
 
-function el(tag, text, className) {
-  const node = document.createElement(tag);
-  if (text) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
-
-const res = await fetch('/api/games');
-const games = await res.json();
-let genre = 'Tất cả';
-let cart = load();
-
-function load() {
+function readStored() {
   try {
     const ids = JSON.parse(localStorage.getItem('cart'));
-    return new Set(ids.filter((id) => games.some((g) => g.id === id)));
+    return Array.isArray(ids) ? ids : [];
   } catch {
-    return new Set();
+    return [];
   }
+}
+
+function save() {
+  try {
+    localStorage.setItem('cart', JSON.stringify([...cart]));
+  } catch {
+    // Chế độ riêng tư có thể chặn lưu; phiếu vẫn dùng được trong trang này.
+  }
+}
+
+function say(text, kind = 'ok') {
+  message.textContent = text;
+  message.dataset.kind = kind;
+}
+
+function render() {
+  for (const button of $$('[data-add]')) {
+    const inCart = cart.has(button.dataset.add);
+    button.toggleAttribute('data-in', inCart);
+    button.textContent = inCart ? 'Bỏ khỏi phiếu' : 'Bỏ vào phiếu';
+    button.setAttribute('aria-label', `${button.textContent}: ${button.dataset.title}`);
+  }
+  $('[data-count]').textContent = cart.size;
+  const chosen = [...cart].map((id) => catalog.get(id)).filter(Boolean);
+  $('[data-empty]').hidden = cart.size > 0;
+  $('[data-total-row]').hidden = form.hidden = chosen.length === 0;
+  $('[data-total]').textContent = money(chosen.reduce((sum, g) => sum + g.finalPrice, 0));
+  $('[data-lines]').replaceChildren(...chosen.map((game) => {
+    const line = document.createElement('li');
+    const name = document.createElement('span');
+    const price = document.createElement('b');
+    const remove = document.createElement('button');
+    name.textContent = game.title;
+    price.textContent = money(game.finalPrice);
+    remove.type = 'button';
+    remove.className = 'link';
+    remove.textContent = 'Bỏ ra';
+    remove.setAttribute('aria-label', `Bỏ ra: ${game.title}`);
+    remove.onclick = () => {
+      toggle(game.id);
+      // Nút vừa bấm đã bị gỡ; giữ focus ở trong phiếu.
+      ($('[data-lines] button') ?? $('[data-close]')).focus();
+    };
+    line.append(name, price, remove);
+    return line;
+  }));
 }
 
 function toggle(id) {
   if (!cart.delete(id)) cart.add(id);
-  localStorage.setItem('cart', JSON.stringify([...cart]));
-  $('#message').textContent = '';
+  save();
+  say('');
   render();
 }
 
-function card(game) {
-  const node = el('article', '', 'card');
-  const price = el('p', '', 'price');
-  price.append(el('strong', money(game.finalPrice)));
-  if (game.sale) price.append(el('s', money(game.price)), el('span', `-${game.sale}%`, 'badge'));
-  const button = el('button', cart.has(game.id) ? '✓ Trong giỏ' : 'Thêm vào giỏ');
-  button.type = 'button';
-  button.dataset.id = game.id;
-  button.setAttribute('aria-pressed', cart.has(game.id));
-  button.onclick = () => {
-    toggle(game.id);
-    $(`button[data-id="${game.id}"]`)?.focus();
-  };
-  node.append(cover(game), el('small', game.genre), el('h3', game.title), el('p', game.desc), price, button);
-  return node;
+function pull(spine) {
+  for (const other of $$('[data-spine]')) other.removeAttribute('aria-current');
+  spine.setAttribute('aria-current', 'true');
+  for (const panel of $$('[data-panel]')) panel.hidden = panel.dataset.panel !== spine.dataset.spine;
 }
 
-function render() {
-  const query = $('#search').value.trim().toLocaleLowerCase('vi');
-  const shown = games.filter((g) =>
-    (genre === 'Tất cả' || g.genre === genre) && g.title.toLocaleLowerCase('vi').includes(query));
-  $('#grid').replaceChildren(...(shown.length ? shown.map(card) : [el('p', 'Không có game nào khớp.')]));
+document.addEventListener('click', (event) => {
+  const add = event.target.closest('[data-add]');
+  if (add) return toggle(add.dataset.add);
+  if (event.target.closest('[data-open-cart]')) return dialog.showModal();
+  if (event.target.closest('[data-close]') || event.target === dialog) return dialog.close();
 
-  const chosen = games.filter((g) => cart.has(g.id));
-  $('#count').textContent = chosen.length;
-  $('#total').textContent = money(chosen.reduce((sum, g) => sum + g.finalPrice, 0));
-  $('#lines').replaceChildren(...chosen.map((g) => {
-    const line = el('li');
-    const remove = el('button', 'Bỏ');
-    remove.type = 'button';
-    remove.onclick = () => toggle(g.id);
-    line.append(el('span', g.title), el('b', money(g.finalPrice)), remove);
-    return line;
-  }));
-  $('#checkout').hidden = chosen.length === 0;
-}
+  const spine = event.target.closest('[data-spine]');
+  // Bấm gáy đang rút (hoặc giữ phím bổ trợ) thì đi như một liên kết thường.
+  const plain = !(event.metaKey || event.ctrlKey || event.shiftKey);
+  if (spine && plain && !spine.hasAttribute('aria-current')) {
+    event.preventDefault();
+    pull(spine);
+  }
+});
 
-$('#genres').append(...['Tất cả', ...new Set(games.map((g) => g.genre))].map((name) => {
-  const button = el('button', name);
-  button.type = 'button';
-  button.setAttribute('aria-pressed', name === genre);
-  button.onclick = () => {
-    genre = name;
-    for (const b of $('#genres').children) b.setAttribute('aria-pressed', b === button);
-    render();
-  };
-  return button;
-}));
-
-$('#search').oninput = render;
-$('#open-cart').onclick = () => $('#cart').showModal();
-$('.close').onclick = () => $('#cart').close();
-
-$('#checkout').onsubmit = async (event) => {
+$('.spines')?.addEventListener('keydown', (event) => {
+  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+  const spines = $$('[data-spine]');
+  const at = spines.indexOf(event.target);
+  if (!step || at < 0) return;
   event.preventDefault();
-  const submit = event.target.querySelector('[type=submit]');
+  const next = spines[(at + step + spines.length) % spines.length];
+  next.focus();
+  pull(next);
+});
+
+const filters = $('.filters');
+if (filters) {
+  let timer;
+  let request;
+  const apply = async () => {
+    request?.abort();
+    request = new AbortController();
+    const query = new URLSearchParams([...new FormData(filters)].filter(([, value]) => value));
+    try {
+      const reply = await fetch(`/api/search?${query}`, { signal: request.signal });
+      if (!reply.ok) throw new Error();
+      const { html, count } = await reply.json();
+      $('[data-results]').innerHTML = html; // HTML do chính máy chủ dựng và đã escape
+      $('[data-result-count]').textContent = `${count} đĩa khớp`;
+      history.replaceState(null, '', query.size ? `/?${query}#ke` : '/#ke');
+      render();
+    } catch (err) {
+      if (err.name !== 'AbortError') filters.submit();
+    }
+  };
+  filters.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(apply, 180);
+  });
+  filters.addEventListener('submit', (event) => {
+    event.preventDefault();
+    clearTimeout(timer);
+    apply();
+  });
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const email = form.elements.email;
+  const submit = $('[type=submit]', form);
+  email.removeAttribute('aria-invalid');
+  if (!email.value.trim() || !email.checkValidity()) {
+    email.setAttribute('aria-invalid', 'true');
+    email.focus();
+    return say('Email chưa đúng. Ví dụ: ban@vidu.com', 'error');
+  }
   submit.disabled = true;
+  say('Đang ghi đơn…');
   try {
     const reply = await fetch('/api/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: $('#email').value, items: [...cart] }),
+      body: JSON.stringify({ email: email.value, items: [...cart] }),
     });
     const data = await reply.json();
-    if (!reply.ok) throw new Error(data.error);
+    if (!reply.ok) return say(data.error, 'error');
     cart = new Set();
-    localStorage.removeItem('cart');
+    save();
     render();
-    $('#message').textContent = `Đã ghi đơn ${data.id.slice(0, 8)} (${money(data.total)}). Đây là đơn thử, chưa thu tiền.`;
-  } catch (err) {
-    $('#message').textContent = err.message || 'Không gửi được đơn, thử lại nhé.';
+    say(`Đã ghi đơn thử ${data.id.slice(0, 8)}, tổng ${money(data.total)}. Chưa thu tiền, chưa gửi key.`);
+  } catch {
+    say('Không nối được máy chủ. Phiếu vẫn còn, hãy thử lại.', 'error');
   } finally {
     submit.disabled = false;
   }
-};
+});
 
+window.addEventListener('storage', (event) => {
+  if (event.key !== 'cart') return;
+  cart = new Set(readStored().filter((id) => catalog.has(id)));
+  render();
+});
+
+try {
+  const reply = await fetch('/api/games');
+  for (const game of await reply.json()) catalog.set(game.id, game);
+  cart = new Set([...cart].filter((id) => catalog.has(id)));
+} catch {
+  say('Không tải được giá. Hãy tải lại trang.', 'error');
+}
 render();

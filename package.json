@@ -1,13 +1,29 @@
 {
   "name": "zero-shop",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Web bán game (bản demo)",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "build": "node scripts/build.mjs",
+    "lint": "eslint .",
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "node --test --test-concurrency=1 \"e2e/*.mjs\"",
+    "check": "npm run lint && npm run build && npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@fontsource/be-vietnam-pro": "6.0.1",
+    "@fontsource/bungee": "6.0.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "playwright": "1.63.0"
   }
 }

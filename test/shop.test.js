@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createApp } from '../server.js';
+import { createApp } from '../src/app.js';
 
 let server, url, dir;
 before(async () => {
   dir = await mkdtemp(join(tmpdir(), 'shop-'));
-  server = createApp({ dataDir: dir });
+  server = createApp({ dataDir: dir, orderLimit: 20 });
   await new Promise((done) => server.listen(0, done));
   url = `http://localhost:${server.address().port}`;
 });
@@ -17,14 +17,33 @@ after(async () => {
   await rm(dir, { recursive: true, force: true });
 });
 
-const order = (body) => fetch(`${url}/api/orders`, { method: 'POST', body });
+const get = (path, init) => fetch(url + path, init);
+const order = (body, type = 'application/json') =>
+  get('/api/orders', { method: 'POST', body, headers: { 'Content-Type': type } });
 
-test('danh sách game có giá sau giảm', async () => {
-  const games = await (await fetch(`${url}/api/games`)).json();
-  assert.equal(games.find((g) => g.id === 'bien-sao-ri-set').finalPrice, 240000);
+test('trang chủ và trang game dựng sẵn ở máy chủ', async () => {
+  const home = await (await get('/')).text();
+  assert.match(home, /Đèn Lồng Cuối Cùng/);
+  const game = await (await get('/game/rung-biet-noi')).text();
+  assert.match(game, /<h1>Rừng Biết Nói<\/h1>/);
+  assert.equal((await get('/game/khong-co')).status, 404);
 });
 
-test('máy chủ tự tính tiền, gộp game trùng và lưu đơn', async () => {
+test('tìm không dấu, lọc và sắp xếp', async () => {
+  const found = await (await get('/api/search?q=den+long')).json();
+  assert.equal(found.count, 1);
+  const sorted = await (await get('/api/search?sort=asc')).json();
+  assert.ok(sorted.html.indexOf('quan-pho-nua-dem') < sorted.html.indexOf('bien-sao-ri-set'));
+  assert.equal((await (await get('/api/search?genre=Đua+xe')).json()).count, 1);
+  assert.equal((await get('/api/search?sort=constructor')).status, 200);
+});
+
+test('chuỗi tìm kiếm được escape', async () => {
+  const html = await (await get('/?q=%22%3E%3Cscript%3Ex%3C%2Fscript%3E')).text();
+  assert.doesNotMatch(html, /<script>x/);
+});
+
+test('máy chủ tự tính tiền, gộp đĩa trùng và lưu đơn', async () => {
   const res = await order(JSON.stringify({
     email: 'a@b.vn', total: 1, items: ['bien-sao-ri-set', 'bien-sao-ri-set', 'rung-biet-noi'],
   }));
@@ -38,10 +57,26 @@ test('từ chối đơn sai', async () => {
     '{"email":"a@b.vn","items":[]}', '{"email":"a@b.vn","items":["ma"]}', 'x'.repeat(20000)]) {
     assert.equal((await order(body)).status, 400, body.slice(0, 50));
   }
+  assert.equal((await order('{}', 'text/plain')).status, 400);
+  assert.equal((await get('/api/orders')).status, 405);
 });
 
-test('không lộ tệp ngoài danh sách', async () => {
-  for (const path of ['/server.js', '/../package.json', '/var/orders.jsonl', '/constructor']) {
-    assert.equal((await fetch(url + path)).status, 404, path);
+test('nén, cache và header bảo vệ', async () => {
+  const home = await get('/', { headers: { 'Accept-Encoding': 'br' } });
+  assert.equal(home.headers.get('content-encoding'), 'br');
+  assert.match(home.headers.get('content-security-policy'), /default-src 'self'/);
+  const css = /\/styles\.css\?v=\w+/.exec(await home.text())[0];
+  assert.match((await get(css)).headers.get('cache-control'), /immutable/);
+});
+
+test('không lộ tệp ngoài public', async () => {
+  for (const path of ['/server.js', '/%2e%2e/package.json', '/var/orders.jsonl', '/constructor', '/fonts/OFL-bungee.txt']) {
+    assert.equal((await get(path)).status, 404, path);
   }
+});
+
+test('giới hạn số đơn mỗi phút', async () => {
+  let status;
+  for (let i = 0; i < 25; i++) status = (await order('{}')).status;
+  assert.equal(status, 429);
 });

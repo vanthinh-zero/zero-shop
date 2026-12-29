@@ -1,23 +1,27 @@
-# Zero Shop
+# Tiệm đĩa Zero
 
-Web bán game bản demo: xem, tìm, lọc theo thể loại, giỏ hàng và đặt hàng thử.
-Game trong shop là hư cấu. Node thuần, không cần cài thư viện.
+Web bán game bản demo: rút đĩa khỏi kệ, tìm (không cần gõ dấu), lọc, sắp xếp, phiếu mua và đặt đơn thử.
+Game là hư cấu. **Không thu tiền, không gửi key.**
 
 ## Chạy
 
-    npm start     # http://localhost:3000 (đổi cổng bằng biến PORT)
-    npm test
+    npm ci
+    npm start                              # http://localhost:3000
+    npm run build && NODE_ENV=production npm start
 
-Cần Node 20 trở lên.
+Cần Node 22 trở lên. Biến môi trường: `PORT`, `DATA_DIR` (nơi ghi `orders.jsonl`), `NODE_ENV`.
 
-## Cấu trúc
+## Kiểm tra
 
-- `data/games.json`: danh mục game, sửa tại đây để thêm hoặc đổi giá
-- `store.js`: tính giá, kiểm tra đơn
-- `server.js`: API và phục vụ trang
-- `public/`: giao diện
-- `var/orders.jsonl`: đơn hàng (tự tạo, không đưa lên git)
+    npm run check
 
-## Chưa có (cần trước khi bán thật)
+Test trình duyệt cần Chromium. Ngoài Claude Code Cloud, chạy `npx playwright install chromium` một lần.
 
-Thanh toán, tài khoản, giao key game, trang quản trị, giới hạn tần suất, HTTPS.
+## Trước khi bán thật
+- Thanh toán, tài khoản, giao key, trang quản trị
+- Cơ sở dữ liệu thay cho tệp JSONL; chính sách lưu email khách
+- Chạy sau proxy HTTPS và giới hạn tần suất ở proxy (giới hạn hiện tại tính theo địa chỉ kết nối)
+
+## Phần của bên thứ ba
+Font Bungee và Be Vietnam Pro (OFL, giấy phép trong `public/fonts/`).
+Skill trong `.claude/skills/` giữ giấy phép của tác giả.

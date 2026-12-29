@@ -1,8 +1,80 @@
 [
-  {"id":"den-long-cuoi-cung","title":"Đèn Lồng Cuối Cùng","genre":"Phiêu lưu","price":189000,"sale":0,"art":"lantern","colors":["#1b1446","#ffb347"],"desc":"Một đứa trẻ, một chiếc đèn lồng và ngôi làng đã quên mất bình minh."},
-  {"id":"bien-sao-ri-set","title":"Biển Sao Rỉ Sét","genre":"Chiến thuật","price":320000,"sale":25,"art":"planet","colors":["#06283d","#ff6b6b"],"desc":"Chỉ huy hạm đội phế liệu giành lấy những hành tinh không ai thèm nhớ tên."},
-  {"id":"quan-pho-nua-dem","title":"Quán Phở Nửa Đêm","genre":"Mô phỏng","price":99000,"sale":0,"art":"bowl","colors":["#3a1c0f","#ffd166"],"desc":"Nấu phở, nghe chuyện đời của những vị khách không bao giờ đến ban ngày."},
-  {"id":"duong-dua-mua-lu","title":"Đường Đua Mùa Lũ","genre":"Đua xe","price":250000,"sale":40,"art":"wave","colors":["#003b46","#7ef9ff"],"desc":"Đua xuồng máy giữa phố ngập, nơi mái nhà là khúc cua."},
-  {"id":"kiem-khach-giay","title":"Kiếm Khách Giấy","genre":"Hành động","price":210000,"sale":10,"art":"blade","colors":["#2b0b16","#f4f1de"],"desc":"Gấp, chém, rách rồi dán lại: kiếm pháp của một thế giới bằng giấy dó."},
-  {"id":"rung-biet-noi","title":"Rừng Biết Nói","genre":"Giải đố","price":129000,"sale":0,"art":"tree","colors":["#0b2e1c","#b7efc5"],"desc":"Mỗi cái cây giữ một câu đố. Trả lời sai, lối về sẽ đổi chỗ."}
+ {
+  "id": "den-long-cuoi-cung",
+  "title": "Đèn Lồng Cuối Cùng",
+  "genre": "Phiêu lưu",
+  "price": 189000,
+  "sale": 0,
+  "spine": [
+   "#3a2a6e",
+   "#ffb02e"
+  ],
+  "desc": "Một đứa trẻ, một chiếc đèn lồng và ngôi làng đã quên mất bình minh.",
+  "story": "Đêm ở làng Vạn Đăng đã kéo dài bảy mùa. Bạn đi qua từng nhà, mồi lại lửa bằng những ký ức dân làng cất giấu, và phải chọn ký ức nào đáng để cháy."
+ },
+ {
+  "id": "bien-sao-ri-set",
+  "title": "Biển Sao Rỉ Sét",
+  "genre": "Chiến thuật",
+  "price": 320000,
+  "sale": 25,
+  "spine": [
+   "#06414d",
+   "#f2b33d"
+  ],
+  "desc": "Chỉ huy hạm đội phế liệu giành lấy những hành tinh không ai thèm nhớ tên.",
+  "story": "Ghép tàu từ xác tàu cũ, thương lượng với những trạm ve chai quỹ đạo, rồi dàn trận theo lượt. Mỗi mảnh giáp nhặt được đều còn tên người chủ trước."
+ },
+ {
+  "id": "quan-pho-nua-dem",
+  "title": "Quán Phở Nửa Đêm",
+  "genre": "Mô phỏng",
+  "price": 99000,
+  "sale": 0,
+  "spine": [
+   "#c8321f",
+   "#fff3cf"
+  ],
+  "desc": "Nấu phở, nghe chuyện đời của những vị khách không bao giờ đến ban ngày.",
+  "story": "Ninh nước dùng từ chiều, mở cửa lúc mười hai giờ. Khách gọi món bằng câu chuyện; nêm đúng thì họ kể tiếp, nêm sai thì họ lặng lẽ đứng dậy."
+ },
+ {
+  "id": "duong-dua-mua-lu",
+  "title": "Đường Đua Mùa Lũ",
+  "genre": "Đua xe",
+  "price": 250000,
+  "sale": 40,
+  "spine": [
+   "#f4a22d",
+   "#0a1142"
+  ],
+  "desc": "Đua xuồng máy giữa phố ngập, nơi mái nhà là khúc cua.",
+  "story": "Nước lên, phố thành đường đua. Lách giữa cột điện, nhảy qua mái tôn, độ lại máy xuồng bằng tiền thưởng và đua cùng hàng xóm."
+ },
+ {
+  "id": "kiem-khach-giay",
+  "title": "Kiếm Khách Giấy",
+  "genre": "Hành động",
+  "price": 210000,
+  "sale": 10,
+  "spine": [
+   "#f0e3c4",
+   "#8c1521"
+  ],
+  "desc": "Gấp, chém, rách rồi dán lại: kiếm pháp của một thế giới bằng giấy dó.",
+  "story": "Mỗi vết chém để lại một nếp gấp, và nếp gấp đổi cách nhân vật di chuyển. Thua trận thì vuốt phẳng, dán lại, đánh tiếp với những đường sẹo mới."
+ },
+ {
+  "id": "rung-biet-noi",
+  "title": "Rừng Biết Nói",
+  "genre": "Giải đố",
+  "price": 129000,
+  "sale": 0,
+  "spine": [
+   "#d8f26a",
+   "#063020"
+  ],
+  "desc": "Mỗi cái cây giữ một câu đố. Trả lời sai, lối về sẽ đổi chỗ.",
+  "story": "Khu rừng nhớ mọi câu bạn đã trả lời. Câu đố đến bằng tiếng lá, tiếng suối và vần đồng dao; bản đồ tự vẽ lại theo lời bạn nói."
+ }
 ]
