@@ -1,0 +1,34 @@
+:root { --bg:#0e0b1a; --panel:#1a1530; --text:#f3efff; --dim:#a79fc4; --hot:#ff5c8a; --gold:#ffd166; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui, sans-serif; }
+header, main { max-width:1080px; margin:auto; padding:20px; }
+header { display:flex; justify-content:space-between; align-items:center; }
+.logo { color:var(--text); text-decoration:none; font-weight:900; letter-spacing:.12em; }
+.logo span { color:var(--hot); }
+button, input { font:inherit; color:inherit; border-radius:10px; border:1px solid #3a3160; background:var(--panel); padding:9px 14px; }
+button { cursor:pointer; }
+button:hover { border-color:var(--hot); }
+button[aria-pressed=true], .primary { background:var(--hot); border-color:var(--hot); color:#1a0610; font-weight:700; }
+:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.hero h1 { font:700 clamp(2.2rem,6vw,4rem)/1.1 Georgia, serif; margin:32px 0 8px; }
+.hero em { color:var(--gold); }
+.hero p, .card p, small { color:var(--dim); }
+.filters { display:flex; flex-wrap:wrap; gap:12px; margin:28px 0; }
+#genres { display:flex; flex-wrap:wrap; gap:8px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:22px; }
+.card { background:var(--panel); border-radius:18px; padding:14px; display:flex; flex-direction:column; }
+.card h3 { margin:2px 0; font:700 1.35rem Georgia, serif; }
+.card > p:not(.price) { flex:1; margin-top:4px; }
+.cover svg { width:100%; display:block; border-radius:10px; }
+small { margin-top:12px; text-transform:uppercase; letter-spacing:.1em; }
+.card .price { display:flex; gap:10px; align-items:center; color:var(--text); }
+s { color:var(--dim); }
+.badge { background:var(--gold); color:#231a00; border-radius:6px; padding:0 6px; font-weight:700; }
+dialog { width:min(460px,92vw); background:var(--panel); color:var(--text); border:1px solid #3a3160; border-radius:18px; padding:24px; }
+dialog::backdrop { background:#000a; }
+.close { float:right; }
+ul { list-style:none; padding:0; }
+li { display:flex; gap:10px; align-items:center; margin:8px 0; }
+li span { flex:1; }
+.total { display:flex; justify-content:space-between; }
+form:not([hidden]) { display:grid; gap:10px; }

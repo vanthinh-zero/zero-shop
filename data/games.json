@@ -1,0 +1,8 @@
+[
+  {"id":"den-long-cuoi-cung","title":"Đèn Lồng Cuối Cùng","genre":"Phiêu lưu","price":189000,"sale":0,"art":"lantern","colors":["#1b1446","#ffb347"],"desc":"Một đứa trẻ, một chiếc đèn lồng và ngôi làng đã quên mất bình minh."},
+  {"id":"bien-sao-ri-set","title":"Biển Sao Rỉ Sét","genre":"Chiến thuật","price":320000,"sale":25,"art":"planet","colors":["#06283d","#ff6b6b"],"desc":"Chỉ huy hạm đội phế liệu giành lấy những hành tinh không ai thèm nhớ tên."},
+  {"id":"quan-pho-nua-dem","title":"Quán Phở Nửa Đêm","genre":"Mô phỏng","price":99000,"sale":0,"art":"bowl","colors":["#3a1c0f","#ffd166"],"desc":"Nấu phở, nghe chuyện đời của những vị khách không bao giờ đến ban ngày."},
+  {"id":"duong-dua-mua-lu","title":"Đường Đua Mùa Lũ","genre":"Đua xe","price":250000,"sale":40,"art":"wave","colors":["#003b46","#7ef9ff"],"desc":"Đua xuồng máy giữa phố ngập, nơi mái nhà là khúc cua."},
+  {"id":"kiem-khach-giay","title":"Kiếm Khách Giấy","genre":"Hành động","price":210000,"sale":10,"art":"blade","colors":["#2b0b16","#f4f1de"],"desc":"Gấp, chém, rách rồi dán lại: kiếm pháp của một thế giới bằng giấy dó."},
+  {"id":"rung-biet-noi","title":"Rừng Biết Nói","genre":"Giải đố","price":129000,"sale":0,"art":"tree","colors":["#0b2e1c","#b7efc5"],"desc":"Mỗi cái cây giữ một câu đố. Trả lời sai, lối về sẽ đổi chỗ."}
+]
