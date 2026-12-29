@@ -50,7 +50,7 @@ html:not(.js) .js-only, html.js .no-js { display:none; }
 @media (min-width:761px) { .sign h1 br { display:none; } }
 .rack { display:grid; grid-template-columns:auto minmax(0,1fr); gap:48px; align-items:center; background:var(--wall-deep); padding:26px 36px 24px; border-bottom:14px solid var(--sun); }
 .spines { list-style:none; margin:0; padding:0; display:flex; gap:6px; }
-.spines a { display:flex; align-items:center; justify-content:center; width:44px; height:clamp(280px,100svh - 340px,380px); background:var(--bg); color:var(--fg); border-radius:3px; text-decoration:none; font:400 .9rem var(--display); writing-mode:vertical-rl; box-shadow:inset 3px 0 0 #ffffff40, inset -4px 0 0 #00000030; transition:translate .35s var(--ease); }
+.spines a { display:flex; align-items:center; justify-content:center; width:44px; height:clamp(280px,100svh - 340px,380px); background:linear-gradient(90deg,#ffffff30,#fff0 30% 70%,#00000030), var(--bg); color:var(--fg); border-radius:3px; text-decoration:none; font:400 .9rem var(--display); writing-mode:vertical-rl; transition:translate .35s var(--ease); }
 .spines a:hover { translate:0 -8px; }
 .spines a[aria-current=true] { translate:0 -18px; }
 .pulled { display:grid; align-items:center; min-width:0; }
