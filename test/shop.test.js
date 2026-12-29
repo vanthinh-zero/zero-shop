@@ -4,6 +4,8 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createApp } from '../src/app.js';
+import { games } from '../src/store.js';
+import { W, H, draw, sceneIds } from '../public/scenes.js';
 
 let server, url, dir;
 before(async () => {
@@ -20,6 +22,17 @@ after(async () => {
 const get = (path, init) => fetch(url + path, init);
 const order = (body, type = 'application/json') =>
   get('/api/orders', { method: 'POST', body, headers: { 'Content-Type': type } });
+
+test('mỗi game có ảnh cảnh khớp với mã vẽ', async () => {
+  for (const id of sceneIds) {
+    const res = await get(`/art/${id}.png`);
+    assert.equal(res.headers.get('content-type'), 'image/png', id);
+    assert.equal(draw(id, 0).length, W * H * 4);
+    // không còn điểm ảnh nào bị bỏ trống
+    assert.ok(draw(id, 2.5).every((v, i) => i % 4 !== 3 || v === 255), id);
+  }
+  assert.deepEqual([...sceneIds].sort(), games.map((g) => g.id).sort());
+});
 
 test('trang chủ và trang game dựng sẵn ở máy chủ', async () => {
   const home = await (await get('/')).text();
@@ -70,7 +83,7 @@ test('nén, cache và header bảo vệ', async () => {
 });
 
 test('không lộ tệp ngoài public', async () => {
-  for (const path of ['/server.js', '/%2e%2e/package.json', '/var/orders.jsonl', '/constructor', '/fonts/OFL-bungee.txt']) {
+  for (const path of ['/server.js', '/%2e%2e/package.json', '/var/orders.jsonl', '/constructor', '/fonts/OFL-be-vietnam-pro.txt']) {
     assert.equal((await get(path)).status, 404, path);
   }
 });

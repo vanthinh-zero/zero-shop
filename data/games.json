@@ -5,12 +5,8 @@
   "genre": "Phiêu lưu",
   "price": 189000,
   "sale": 0,
-  "spine": [
-   "#3a2a6e",
-   "#ffb02e"
-  ],
-  "desc": "Một đứa trẻ, một chiếc đèn lồng và ngôi làng đã quên mất bình minh.",
-  "story": "Đêm ở làng Vạn Đăng đã kéo dài bảy mùa. Bạn đi qua từng nhà, mồi lại lửa bằng những ký ức dân làng cất giấu, và phải chọn ký ức nào đáng để cháy."
+  "desc": "Mang đèn đi qua một ngôi làng không bao giờ sáng.",
+  "story": "Đi bộ, thắp lại đèn từng nhà và nói chuyện với người còn thức. Dầu có hạn, nên bạn phải chọn nhà nào được thắp trước."
  },
  {
   "id": "bien-sao-ri-set",
@@ -18,12 +14,8 @@
   "genre": "Chiến thuật",
   "price": 320000,
   "sale": 25,
-  "spine": [
-   "#06414d",
-   "#f2b33d"
-  ],
-  "desc": "Chỉ huy hạm đội phế liệu giành lấy những hành tinh không ai thèm nhớ tên.",
-  "story": "Ghép tàu từ xác tàu cũ, thương lượng với những trạm ve chai quỹ đạo, rồi dàn trận theo lượt. Mỗi mảnh giáp nhặt được đều còn tên người chủ trước."
+  "desc": "Chỉ huy đội tàu thu gom phế liệu quanh các hành tinh chết.",
+  "story": "Đánh theo lượt. Tàu lắp từ đồ nhặt được, mỗi mảnh có điểm yếu riêng và hỏng là mất hẳn."
  },
  {
   "id": "quan-pho-nua-dem",
@@ -31,12 +23,8 @@
   "genre": "Mô phỏng",
   "price": 99000,
   "sale": 0,
-  "spine": [
-   "#c8321f",
-   "#fff3cf"
-  ],
-  "desc": "Nấu phở, nghe chuyện đời của những vị khách không bao giờ đến ban ngày.",
-  "story": "Ninh nước dùng từ chiều, mở cửa lúc mười hai giờ. Khách gọi món bằng câu chuyện; nêm đúng thì họ kể tiếp, nêm sai thì họ lặng lẽ đứng dậy."
+  "desc": "Mở quán phở chỉ bán sau mười hai giờ đêm.",
+  "story": "Ninh nước, trụng bánh, nhớ khẩu vị khách quen. Làm đúng thì khách ngồi lại kể chuyện."
  },
  {
   "id": "duong-dua-mua-lu",
@@ -44,12 +32,8 @@
   "genre": "Đua xe",
   "price": 250000,
   "sale": 40,
-  "spine": [
-   "#f4a22d",
-   "#0a1142"
-  ],
-  "desc": "Đua xuồng máy giữa phố ngập, nơi mái nhà là khúc cua.",
-  "story": "Nước lên, phố thành đường đua. Lách giữa cột điện, nhảy qua mái tôn, độ lại máy xuồng bằng tiền thưởng và đua cùng hàng xóm."
+  "desc": "Đua xuồng máy giữa phố ngập.",
+  "story": "Lách cột điện, nhảy sóng, lấy tiền thưởng độ máy."
  },
  {
   "id": "kiem-khach-giay",
@@ -57,12 +41,8 @@
   "genre": "Hành động",
   "price": 210000,
   "sale": 10,
-  "spine": [
-   "#f0e3c4",
-   "#8c1521"
-  ],
-  "desc": "Gấp, chém, rách rồi dán lại: kiếm pháp của một thế giới bằng giấy dó.",
-  "story": "Mỗi vết chém để lại một nếp gấp, và nếp gấp đổi cách nhân vật di chuyển. Thua trận thì vuốt phẳng, dán lại, đánh tiếp với những đường sẹo mới."
+  "desc": "Đấu kiếm giữa hai hình nhân bằng giấy.",
+  "story": "Mỗi nhát chém để lại nếp gấp làm đổi tầm đánh. Trận ngắn, ai rách trước thì thua."
  },
  {
   "id": "rung-biet-noi",
@@ -70,11 +50,7 @@
   "genre": "Giải đố",
   "price": 129000,
   "sale": 0,
-  "spine": [
-   "#d8f26a",
-   "#063020"
-  ],
-  "desc": "Mỗi cái cây giữ một câu đố. Trả lời sai, lối về sẽ đổi chỗ.",
-  "story": "Khu rừng nhớ mọi câu bạn đã trả lời. Câu đố đến bằng tiếng lá, tiếng suối và vần đồng dao; bản đồ tự vẽ lại theo lời bạn nói."
+  "desc": "Giải đố để tìm đường ra khỏi khu rừng.",
+  "story": "Mỗi cây hỏi một câu. Trả lời sai thì đường mòn đổi chỗ, nên nhớ mà vẽ bản đồ."
  }
 ]

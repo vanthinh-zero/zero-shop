@@ -11,6 +11,7 @@ const root = join(import.meta.dirname, '..');
 const types = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
 };
@@ -18,7 +19,7 @@ const HTML = 'text/html; charset=utf-8';
 const JSON_TYPE = 'application/json; charset=utf-8';
 
 const encode = (body, type) =>
-  type === 'font/woff2' || body.length < 600
+  type === 'font/woff2' || type === 'image/png' || body.length < 600
     ? {}
     : { br: brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }), gzip: gzipSync(body) };
 

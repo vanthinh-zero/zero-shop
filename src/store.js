@@ -10,7 +10,7 @@ export const findGame = (id) => games.find((g) => g.id === id);
 export const money = (n) => `${n.toLocaleString('vi-VN')}₫`;
 
 export const sorts = {
-  '': { label: 'Theo kệ', compare: () => 0 },
+  '': { label: 'Mặc định', compare: () => 0 },
   asc: { label: 'Giá thấp trước', compare: (a, b) => a.finalPrice - b.finalPrice },
   desc: { label: 'Giá cao trước', compare: (a, b) => b.finalPrice - a.finalPrice },
 };

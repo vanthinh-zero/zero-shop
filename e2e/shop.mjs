@@ -59,39 +59,51 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['tab
   });
 }
 
-test('rút đĩa bằng chuột và bàn phím', async () => {
-  const { page, context } = await open('/');
-  await page.click('[data-spine="kiem-khach-giay"]');
+test('đổi game bằng chuột và bàn phím; cảnh chạy động', async () => {
+  const { page, context } = await open('/', { reducedMotion: 'no-preference' });
+  await page.click('[data-pick="kiem-khach-giay"]');
   assert.ok(await page.isVisible('[data-panel="kiem-khach-giay"]'));
+  const frame = () => page.evaluate(() => document.querySelector('[data-panel]:not([hidden]) canvas')?.toDataURL());
+  await page.waitForSelector('[data-panel]:not([hidden]) canvas');
+  const first = await frame();
+  await page.waitForTimeout(600);
+  assert.notEqual(await frame(), first);
   await page.keyboard.press('ArrowRight');
   assert.ok(await page.isVisible('[data-panel="rung-biet-noi"]'));
   assert.equal(new URL(page.url()).pathname, '/');
   await context.close();
 });
 
-test('laptop thấp: kệ, giá và nút mua nằm trọn màn hình đầu', async () => {
+test('giảm chuyển động thì cảnh đứng yên', async () => {
+  const { page, context } = await open('/');
+  await page.waitForTimeout(500);
+  assert.equal(await page.locator('canvas').count(), 0);
+  await context.close();
+});
+
+test('laptop thấp: cảnh, giá và nút mua nằm trọn màn hình đầu', async () => {
   const { page, context } = await open('/', { viewport: { width: 1280, height: 720 } });
   const box = await page.locator('[data-panel]:not([hidden]) [data-add]').boundingBox();
   assert.ok(box.y + box.height <= 720, `nút ở ${box.y + box.height}px`);
   await context.close();
 });
 
-test('thanh phiếu hiện khi có đĩa và mở được phiếu', async () => {
+test('thanh giỏ hiện khi có game và mở được giỏ', async () => {
   const { page, context } = await open('/', { viewport: { width: 375, height: 812 } });
   assert.equal(await page.isVisible('[data-bar]'), false);
-  await page.locator('.wall [data-add]').first().click();
-  assert.match(await page.textContent('[data-bar]'), /1 đĩa, 189\.000₫/);
+  await page.locator('.list [data-add]').first().click();
+  assert.match(await page.textContent('[data-bar]'), /1 game, 189\.000₫/);
   assert.deepEqual(await serious(page), []);
   await page.click('[data-bar]');
   assert.ok(await page.isVisible('#cart'));
   await context.close();
 });
 
-test('lọc, bỏ vào phiếu, đặt đơn thử', async () => {
+test('lọc, thêm vào giỏ, đặt đơn thử', async () => {
   const { page, errors, context } = await open('/');
   await page.fill('input[name=q]', 'rung');
-  await page.waitForFunction(() => document.querySelectorAll('.wall li').length === 1);
-  await page.click('.wall [data-add]');
+  await page.waitForFunction(() => document.querySelectorAll('.list li').length === 1);
+  await page.click('.list [data-add]');
   await page.reload({ waitUntil: 'networkidle' });
   assert.equal(await page.textContent('[data-count]'), '1');
 
@@ -116,7 +128,7 @@ test('không có JavaScript vẫn xem và lọc được', async () => {
   const { page, context } = await open('/', { javaScriptEnabled: false });
   await page.fill('input[name=q]', 'pho');
   await page.click('.filters button');
-  assert.equal(await page.locator('.wall li').count(), 1);
+  assert.equal(await page.locator('.list li').count(), 1);
   await page.click('.case');
   assert.match(page.url(), /\/game\/quan-pho-nua-dem$/);
   await context.close();

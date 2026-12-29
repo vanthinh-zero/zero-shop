@@ -1,6 +1,6 @@
-# Tiệm đĩa Zero
+# Zero Shop
 
-Web bán game bản demo: rút đĩa khỏi kệ, tìm (không cần gõ dấu), lọc, sắp xếp, phiếu mua và đặt đơn thử.
+Web bán game bản demo: xem cảnh game chạy động, tìm (không cần gõ dấu), lọc, sắp xếp, giỏ hàng và đặt đơn thử.
 Game là hư cấu. **Không thu tiền, không gửi key.**
 
 ## Chạy
@@ -23,5 +23,5 @@ Test trình duyệt cần Chromium. Ngoài Claude Code Cloud, chạy `npx playwr
 - Chạy sau proxy HTTPS và giới hạn tần suất ở proxy (giới hạn hiện tại tính theo địa chỉ kết nối)
 
 ## Phần của bên thứ ba
-Font Bungee và Be Vietnam Pro (OFL, giấy phép trong `public/fonts/`).
+Font Be Vietnam Pro (OFL, giấy phép trong `public/fonts/`).
 Skill trong `.claude/skills/` giữ giấy phép của tác giả.

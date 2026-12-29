@@ -10,6 +10,7 @@
   },
   "scripts": {
     "start": "node server.js",
+    "art": "node scripts/art.mjs",
     "build": "node scripts/build.mjs",
     "lint": "eslint .",
     "test": "node --test \"test/*.test.js\"",

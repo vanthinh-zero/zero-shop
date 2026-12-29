@@ -6,6 +6,8 @@ await rm('dist', { recursive: true, force: true });
 await cp('public', 'dist', { recursive: true });
 await build({
   entryPoints: ['public/app.js', 'public/styles.css'],
+  bundle: true,
+  external: ['/fonts/*'],
   outdir: 'dist',
   allowOverwrite: true,
   minify: true,
