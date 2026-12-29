@@ -8,6 +8,7 @@ const dialog = $('#cart');
 const form = $('#checkout');
 const message = $('#message');
 const catalog = new Map();
+let ordered = false;
 let cart = new Set(readStored());
 
 function readStored() {
@@ -41,11 +42,19 @@ function render() {
   }
   $('[data-count]').textContent = cart.size;
   const chosen = [...cart].map((id) => catalog.get(id)).filter(Boolean);
-  $('[data-empty]').hidden = cart.size > 0;
+  $('[data-empty]').hidden = cart.size > 0 || ordered;
+  const total = money(chosen.reduce((sum, g) => sum + g.finalPrice, 0));
+  $('[data-bar]').hidden = chosen.length === 0;
+  $('[data-bar-count]').textContent = `${chosen.length} đĩa,`;
+  $('[data-bar-total]').textContent = total;
+  document.body.classList.toggle('has-bar', chosen.length > 0);
   $('[data-total-row]').hidden = form.hidden = chosen.length === 0;
-  $('[data-total]').textContent = money(chosen.reduce((sum, g) => sum + g.finalPrice, 0));
+  $('[data-total]').textContent = total;
   $('[data-lines]').replaceChildren(...chosen.map((game) => {
     const line = document.createElement('li');
+    const thumb = new Image(56, 56);
+    thumb.src = `/covers/${game.id}.svg`;
+    thumb.alt = '';
     const name = document.createElement('span');
     const price = document.createElement('b');
     const remove = document.createElement('button');
@@ -60,16 +69,20 @@ function render() {
       // Nút vừa bấm đã bị gỡ; giữ focus ở trong phiếu.
       ($('[data-lines] button') ?? $('[data-close]')).focus();
     };
-    line.append(name, price, remove);
+    line.append(thumb, name, price, remove);
     return line;
   }));
 }
 
 function toggle(id) {
-  if (!cart.delete(id)) cart.add(id);
+  const removed = cart.delete(id);
+  if (!removed) cart.add(id);
+  ordered = false;
   save();
   say('');
   render();
+  const title = catalog.get(id)?.title ?? '';
+  $('[data-announce]').textContent = `${removed ? 'Đã bỏ ra' : 'Đã bỏ vào phiếu'}: ${title}`;
 }
 
 function pull(spine) {
@@ -156,6 +169,7 @@ form.addEventListener('submit', async (event) => {
     const data = await reply.json();
     if (!reply.ok) return say(data.error, 'error');
     cart = new Set();
+    ordered = true;
     save();
     render();
     say(`Đã ghi đơn thử ${data.id.slice(0, 8)}, tổng ${money(data.total)}. Chưa thu tiền, chưa gửi key.`);

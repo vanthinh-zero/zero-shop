@@ -69,6 +69,24 @@ test('rút đĩa bằng chuột và bàn phím', async () => {
   await context.close();
 });
 
+test('laptop thấp: kệ, giá và nút mua nằm trọn màn hình đầu', async () => {
+  const { page, context } = await open('/', { viewport: { width: 1280, height: 720 } });
+  const box = await page.locator('[data-panel]:not([hidden]) [data-add]').boundingBox();
+  assert.ok(box.y + box.height <= 720, `nút ở ${box.y + box.height}px`);
+  await context.close();
+});
+
+test('thanh phiếu hiện khi có đĩa và mở được phiếu', async () => {
+  const { page, context } = await open('/', { viewport: { width: 375, height: 812 } });
+  assert.equal(await page.isVisible('[data-bar]'), false);
+  await page.locator('.wall [data-add]').first().click();
+  assert.match(await page.textContent('[data-bar]'), /1 đĩa, 189\.000₫/);
+  assert.deepEqual(await serious(page), []);
+  await page.click('[data-bar]');
+  assert.ok(await page.isVisible('#cart'));
+  await context.close();
+});
+
 test('lọc, bỏ vào phiếu, đặt đơn thử', async () => {
   const { page, errors, context } = await open('/');
   await page.fill('input[name=q]', 'rung');

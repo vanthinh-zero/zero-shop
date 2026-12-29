@@ -11,7 +11,8 @@ const addButton = (g) =>
   `<button type="button" class="btn js-only" data-add="${g.id}" data-title="${esc(g.title)}" aria-label="Bỏ vào phiếu: ${esc(g.title)}">Bỏ vào phiếu</button>`;
 
 // Vỏ đĩa và chiếc đĩa nằm phía sau; CSS cho đĩa trượt ra.
-const jewel = (g, lazy = true) => `<span class="jewel">
+// `morph` đặt tên chuyển cảnh: bìa "bay" từ kệ sang trang game. Mỗi trang, mỗi tên chỉ một lần.
+const jewel = (g, { lazy = true, morph = false } = {}) => `<span class="jewel"${morph ? ` style="view-transition-name:cover-${g.id}"` : ''}>
   <span class="disc" style="--art:url('/covers/${g.id}.svg')"></span>
   <img src="/covers/${g.id}.svg" alt="" width="600" height="600"${lazy ? ' loading="lazy"' : ''}>
 </span>`;
@@ -29,6 +30,7 @@ export function layout({ title, description, assets, body }) {
 <meta name="theme-color" content="#1736b5">
 <link rel="icon" href="${assets('/favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="/fonts/bungee-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets('/styles.css')}">
 <script src="${assets('/app.js')}" type="module"></script>
 </head>
@@ -44,6 +46,8 @@ export function layout({ title, description, assets, body }) {
   <p class="brand">Zero</p>
   <p>Tiệm đĩa game bản demo. Game trên kệ là hư cấu, không thu tiền thật.</p>
 </footer>
+<button type="button" class="bar js-only" data-open-cart data-bar hidden><span><span data-bar-count></span> <b data-bar-total></b></span><span>Xem phiếu</span></button>
+<p class="sr" role="status" data-announce></p>
 <dialog id="cart" aria-labelledby="cart-title">
   <div class="slip">
     <div class="slip-head"><h2 id="cart-title">Phiếu mua</h2><button type="button" class="link" data-close>Đóng</button></div>
@@ -66,7 +70,7 @@ function shelf() {
   const [first] = games;
   return `<section class="hero" aria-labelledby="hero-title">
   <div class="sign">
-    <h1 id="hero-title">Tiệm đĩa<br>Zero</h1>
+    <h1 id="hero-title">Tiệm đĩa <br>Zero</h1>
     <p>Rút một đĩa khỏi kệ, xem thử, ưng thì bỏ vào phiếu.</p>
   </div>
   <div class="rack">
@@ -75,7 +79,7 @@ function shelf() {
     </ul>
     <div class="pulled">
       ${games.map((g) => `<article data-panel="${g.id}"${g === first ? '' : ' hidden'}>
-        ${jewel(g, g !== first)}
+        ${jewel(g, { lazy: g !== first })}
         <div class="about">
           <h2><a href="/game/${g.id}">${esc(g.title)}</a></h2>
           <p>${esc(g.desc)}</p>
@@ -96,10 +100,13 @@ export function results(list) {
     return `<p class="none">Không có đĩa nào khớp. <a href="/#ke">Xem lại cả kệ</a></p>`;
   }
   return `<ul class="wall">${list.map((g) => `<li>
-    <a class="case" href="/game/${g.id}">${jewel(g)}<span class="name">${esc(g.title)}</span></a>
-    <p class="genre">${esc(g.genre)}</p>
-    <p>${price(g)}</p>
-    ${addButton(g)}
+    <a class="cover" href="/game/${g.id}" tabindex="-1" aria-hidden="true">${jewel(g, { morph: true })}</a>
+    <div class="info">
+      <h3><a class="case" href="/game/${g.id}">${esc(g.title)}</a></h3>
+      <p class="genre">${esc(g.genre)}</p>
+      <p>${price(g)}</p>
+      ${addButton(g)}
+    </div>
   </li>`).join('')}</ul>`;
 }
 
@@ -137,14 +144,15 @@ export function gamePage({ assets, id }) {
   if (!g) return null;
   const others = games.filter((o) => o.id !== id).slice(0, 3);
   const body = `<article class="detail" style="--bg:${g.spine[0]};--fg:${g.spine[1]}">
-  ${jewel(g, false)}
+  ${jewel(g, { lazy: false, morph: true })}
   <div class="about">
+    <p class="back"><a href="/#ke">Về cả kệ</a></p>
     <h1>${esc(g.title)}</h1>
     <p class="genre">${esc(g.genre)}</p>
     <p class="lead">${esc(g.desc)}</p>
-    <p>${esc(g.story)}</p>
     <p>${price(g)}</p>
     ${addButton(g)}
+    <p class="story">${esc(g.story)}</p>
   </div>
 </article>
 <section class="catalog" aria-labelledby="more"><h2 id="more">Đĩa bên cạnh</h2>${results(others)}</section>`;
