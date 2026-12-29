@@ -10,12 +10,16 @@ const price = (g) => `<span class="price">${
 const addButton = (g) =>
   `<button type="button" class="btn js-only" data-add="${g.id}" data-title="${esc(g.title)}" aria-label="Thêm vào giỏ: ${esc(g.title)}">Thêm vào giỏ</button>`;
 
-// Ảnh tĩnh là khung hình đầu; app.js phủ canvas lên để cảnh chuyển động.
-// `morph` đặt tên chuyển cảnh, mỗi trang mỗi tên chỉ một lần.
-const screen = (g, { lazy = true, morph = false, live = false } = {}) =>
-  `<span class="screen" data-scene="${g.id}"${live ? ' data-live' : ''}${morph ? ` style="view-transition-name:scene-${g.id}"` : ''}><img src="/art/${g.id}.png" alt="" width="320" height="180"${lazy ? ' loading="lazy"' : ''}></span>`;
+// Một khung ảnh: ảnh thật nếu đã có, không thì khung giữ chỗ ghi rõ tên tệp cần đặt.
+const shot = (assets, g, { eager = false, morph = false } = {}) => {
+  const src = assets.shot(g.id);
+  const style = morph ? ` style="view-transition-name:shot-${g.id}"` : '';
+  return src
+    ? `<span class="shot"${style}><img src="${src}" alt="" width="1920" height="1080"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></span>`
+    : `<span class="shot empty"${style}><span class="slot">Chỗ đặt ảnh: ${g.id}.jpg</span></span>`;
+};
 
-export function layout({ title, description, assets, body }) {
+export function layout({ title, description, assets, body, cinematic = false }) {
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -25,24 +29,26 @@ export function layout({ title, description, assets, body }) {
 <meta name="description" content="${esc(description)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fcf6ec">
 <link rel="icon" href="${assets('/favicon.svg')}" type="image/svg+xml">
-<link rel="preload" href="/fonts/be-vietnam-pro-vietnamese-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/be-vietnam-pro-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets('/styles.css')}">
 <script src="${assets('/app.js')}" type="module"></script>
 </head>
-<body>
+<body${cinematic ? ' class="cinematic"' : ''}>
 <a class="skip" href="#main">Tới nội dung</a>
 <header class="top">
+  <nav aria-label="Chính"><a class="box" href="/#games">Game</a><a class="box" href="/#tim">Tìm</a></nav>
   <a class="brand" href="/">Zero Shop</a>
-  <button type="button" class="link js-only" data-open-cart>Giỏ hàng (<span data-count>0</span>)</button>
+  <button type="button" class="box js-only" data-open-cart>Giỏ <span data-count>0</span></button>
 </header>
 <main id="main">${body}</main>
 <footer>
-  <p>Bản demo. Các game đều không có thật, đặt hàng không mất tiền và không nhận được key.</p>
+  <p class="big">Chọn một game<br>cho tối nay</p>
+  <nav aria-label="Chân trang"><a href="/#games">Tất cả game</a><a href="/#tim">Tìm game</a></nav>
+  <p class="note">Bản demo. Các game đều không có thật, đặt hàng không mất tiền và không nhận được key.</p>
 </footer>
-<button type="button" class="bar js-only" data-open-cart data-bar hidden><span><span data-bar-count></span> <b data-bar-total></b></span><span>Xem giỏ</span></button>
 <p class="sr" role="status" data-announce></p>
 <dialog id="cart" aria-labelledby="cart-title">
   <div class="slip">
@@ -62,47 +68,43 @@ export function layout({ title, description, assets, body }) {
 </html>`;
 }
 
-// Một màn hình lớn cho game đang chọn, bên dưới là dải sáu cảnh để đổi.
-function stage() {
-  return `<section class="stage" aria-label="Game đang chọn">
-  ${games.map((g, i) => `<article data-panel="${g.id}"${i ? ' hidden' : ''}>
-    <a class="big" href="/game/${g.id}" tabindex="-1" aria-hidden="true">${screen(g, { lazy: i > 0, live: true })}</a>
-    <div class="caption">
-      <div>
-        <h2><a href="/game/${g.id}">${esc(g.title)}</a></h2>
-        <p>${esc(g.desc)}</p>
-      </div>
-      <div class="buy">${price(g)}${addButton(g)}</div>
-    </div>
-  </article>`).join('')}
-  <ul class="picker" aria-label="Chọn game">
-    ${games.map((g, i) => `<li><a href="/game/${g.id}" data-pick="${g.id}"${i ? '' : ' aria-current="true"'}>${screen(g)}<span class="sr">${esc(g.title)}</span></a></li>`).join('')}
-  </ul>
-</section>`;
-}
-
 const option = (value, label, current) =>
   `<option value="${esc(value)}"${value === current ? ' selected' : ''}>${esc(label)}</option>`;
 
-export function results(list) {
+// Màn đầu: một game, ảnh tràn viền.
+const hero = (assets, g, { heading = 'h2', link = true, morph = false } = {}) => `<section class="hero" aria-labelledby="hero-title">
+  ${shot(assets, g, { eager: true, morph })}
+  <div class="over">
+    <${heading} id="hero-title">${link ? `<a href="/game/${g.id}">${esc(g.title)}</a>` : esc(g.title)}</${heading}>
+    <p>${esc(g.desc)}</p>
+    <div class="buy">${price(g)}${addButton(g)}</div>
+  </div>
+</section>`;
+
+export function results(list, assets) {
   if (!list.length) {
     return `<p class="none">Không tìm thấy game nào. <a href="/#games">Xem tất cả</a></p>`;
   }
   return `<ul class="list">${list.map((g) => `<li>
-    <a class="thumb" href="/game/${g.id}" tabindex="-1" aria-hidden="true">${screen(g, { morph: true })}</a>
+    <a class="frame" href="/game/${g.id}" tabindex="-1" aria-hidden="true">${shot(assets, g, { morph: true })}</a>
     <div class="info">
-      <h3><a class="case" href="/game/${g.id}">${esc(g.title)}</a></h3>
-      <p>${esc(g.genre)}. ${esc(g.desc)}</p>
+      <div>
+        <h3><a class="case" href="/game/${g.id}">${esc(g.title)}</a></h3>
+        <p class="tag">${esc(g.genre)}</p>
+        <p>${esc(g.desc)}</p>
+      </div>
+      <div class="buy">${price(g)}${addButton(g)}</div>
     </div>
-    <div class="buy">${price(g)}${addButton(g)}</div>
   </li>`).join('')}</ul>`;
 }
 
 export function homePage({ assets, list, query }) {
+  const [first] = games;
+  const last = games.at(-1);
   const body = `<h1 class="sr">Zero Shop, cửa hàng game bản demo</h1>
-${stage()}
-<section class="catalog" id="games" aria-labelledby="games-title">
-  <div class="catalog-head">
+${hero(assets, first)}
+<section class="split" id="games" aria-labelledby="games-title">
+  <div class="side" id="tim">
     <h2 id="games-title">Tất cả game</h2>
     <form class="filters" action="/#games" method="get" role="search">
       <input type="search" name="q" value="${esc(query.q)}" placeholder="Tìm theo tên" aria-label="Tìm theo tên">
@@ -111,14 +113,25 @@ ${stage()}
       <button class="btn no-js">Lọc</button>
     </form>
   </div>
-  <p class="sr" role="status" data-result-count></p>
-  <div data-results>${results(list)}</div>
+  <div class="stack">
+    <p class="sr" role="status" data-result-count></p>
+    <div data-results>${results(list, assets)}</div>
+  </div>
+</section>
+<section class="closing" aria-label="Đặt thử">
+  ${shot(assets, last)}
+  <div class="card">
+    <h2>Đặt thử, không mất tiền</h2>
+    <p>Bỏ game vào giỏ, ghi email là xong.</p>
+    <button type="button" class="btn js-only" data-open-cart>Mở giỏ hàng</button>
+  </div>
 </section>`;
   return layout({
     title: 'Zero Shop: cửa hàng game bản demo',
-    description: 'Sáu game pixel hư cấu. Xem, thêm vào giỏ và đặt thử, không mất tiền.',
+    description: 'Sáu game hư cấu. Xem, thêm vào giỏ và đặt thử, không mất tiền.',
     assets,
     body,
+    cinematic: true,
   });
 }
 
@@ -126,20 +139,19 @@ export function gamePage({ assets, id }) {
   const g = findGame(id);
   if (!g) return null;
   const others = games.filter((o) => o.id !== id);
-  const body = `<article class="detail">
-  ${screen(g, { lazy: false, morph: true, live: true })}
-  <div class="caption">
-    <div>
-      <h1>${esc(g.title)}</h1>
-      <p class="lead">${esc(g.desc)}</p>
-    </div>
-    <div class="buy">${price(g)}${addButton(g)}</div>
+  const body = `${hero(assets, g, { heading: 'h1', link: false, morph: true })}
+<section class="split about">
+  <div class="side">
+    <h2>Về game này</h2>
+    <p class="tag">${esc(g.genre)}</p>
   </div>
-  <p class="story">${esc(g.story)}</p>
-  <p class="genre">Thể loại: ${esc(g.genre)}</p>
-</article>
-<section class="catalog" aria-labelledby="more"><h2 id="more">Game khác</h2>${results(others)}</section>`;
-  return layout({ title: `${g.title} | Zero Shop`, description: g.desc, assets, body });
+  <div class="stack"><p class="story">${esc(g.story)}</p></div>
+</section>
+<section class="split" aria-labelledby="more">
+  <div class="side"><h2 id="more">Game khác</h2></div>
+  <div class="stack">${results(others, assets)}</div>
+</section>`;
+  return layout({ title: `${g.title} | Zero Shop`, description: g.desc, assets, body, cinematic: true });
 }
 
 export function notFoundPage({ assets }) {

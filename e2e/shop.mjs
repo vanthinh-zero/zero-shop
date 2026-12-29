@@ -59,42 +59,19 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['tab
   });
 }
 
-test('đổi game bằng chuột và bàn phím; cảnh chạy động', async () => {
-  const { page, context } = await open('/', { reducedMotion: 'no-preference' });
-  await page.click('[data-pick="kiem-khach-giay"]');
-  assert.ok(await page.isVisible('[data-panel="kiem-khach-giay"]'));
-  const frame = () => page.evaluate(() => document.querySelector('[data-panel]:not([hidden]) canvas')?.toDataURL());
-  await page.waitForSelector('[data-panel]:not([hidden]) canvas');
-  const first = await frame();
-  await page.waitForTimeout(600);
-  assert.notEqual(await frame(), first);
-  await page.keyboard.press('ArrowRight');
-  assert.ok(await page.isVisible('[data-panel="rung-biet-noi"]'));
-  assert.equal(new URL(page.url()).pathname, '/');
-  await context.close();
-});
-
-test('giảm chuyển động thì cảnh đứng yên', async () => {
-  const { page, context } = await open('/');
-  await page.waitForTimeout(500);
-  assert.equal(await page.locator('canvas').count(), 0);
-  await context.close();
-});
-
-test('laptop thấp: cảnh, giá và nút mua nằm trọn màn hình đầu', async () => {
+test('màn đầu 1280×720 thấy tên game, giá và nút mua', async () => {
   const { page, context } = await open('/', { viewport: { width: 1280, height: 720 } });
-  const box = await page.locator('[data-panel]:not([hidden]) [data-add]').boundingBox();
+  const box = await page.locator('.hero [data-add]').boundingBox();
   assert.ok(box.y + box.height <= 720, `nút ở ${box.y + box.height}px`);
   await context.close();
 });
 
-test('thanh giỏ hiện khi có game và mở được giỏ', async () => {
-  const { page, context } = await open('/', { viewport: { width: 375, height: 812 } });
-  assert.equal(await page.isVisible('[data-bar]'), false);
-  await page.locator('.list [data-add]').first().click();
-  assert.match(await page.textContent('[data-bar]'), /1 game, 189\.000₫/);
-  assert.deepEqual(await serious(page), []);
-  await page.click('[data-bar]');
+test('đầu trang đổi nền sau khi cuộn qua ảnh, vẫn mở được giỏ', async () => {
+  const { page, context } = await open('/');
+  await page.locator('.list [data-add]').nth(2).click();
+  await page.waitForFunction(() => document.body.classList.contains('scrolled'));
+  assert.equal(await page.textContent('[data-count]'), '1');
+  await page.click('.top [data-open-cart]');
   assert.ok(await page.isVisible('#cart'));
   await context.close();
 });

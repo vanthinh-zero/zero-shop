@@ -9,20 +9,19 @@ Web bán game bản demo, tiếng Việt. Node 22, không có phụ thuộc lúc
 
 ## Mã nguồn
 - `src/store.js` dữ liệu, giá, đơn; `src/views.js` HTML dựng ở máy chủ; `src/app.js` HTTP
-- `public/scenes.js` cảnh pixel; đổi xong chạy `npm run art`
+- `public/shots/` ảnh game do người dùng cung cấp
 - `public/` CSS và JS trình duyệt; `dist/` do build sinh ra, không sửa tay
 - Mọi chuỗi từ người dùng phải qua `esc()` trước khi vào HTML
 - Giá và tổng tiền chỉ tính ở máy chủ
 
 ## Nguyên tắc thiết kế dùng lại được
-1. Cho xem sản phẩm, đừng trang trí quanh nó: khung trắng đen, màu thuộc về game.
-2. Không khẩu hiệu làm duyên, không ẩn dụ "tiệm xưa", không bộ màu "retro vui nhộn". Người dùng đã bác các hướng đó vì nặng mùi AI.
-3. Lời văn nói thẳng người chơi làm gì trong game.
-4. Chuyển động nằm trong game, không nằm ở khung trang; tôn trọng `prefers-reduced-motion`.
-5. Màn hình đầu phải thấy game, giá và nút mua.
-6. Trang xem và lọc hàng dùng được khi không có JavaScript.
-7. Nhãn đọc màn hình chứa đúng chữ hiển thị.
-8. Không bịa đánh giá, số liệu, tính năng.
+1. Đổi hướng thiết kế thì xin người dùng một trang mẫu trước, đừng đoán gu.
+2. Ảnh game gánh phần đẹp. Đừng tự vẽ tranh để lấp chỗ trống; dùng khung giữ chỗ và xin ảnh.
+3. Người dùng đã bác: nền tối neon, "tiệm đĩa retro", trắng đen với pixel art tự vẽ.
+4. Màn hình đầu phải thấy tên game, giá và nút mua.
+5. Trang xem và lọc hàng dùng được khi không có JavaScript.
+6. Nhãn đọc màn hình chứa đúng chữ hiển thị.
+7. Không bịa đánh giá, số liệu, chứng nhận, tính năng.
 
 ## Skill và công cụ (đã ghim trong repo)
 - `.claude/skills/`: frontend-design, design-taste-frontend (bản gọn 2.6.0), impeccable, ui-ux-pro-max và các skill đi kèm

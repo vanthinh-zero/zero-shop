@@ -1,11 +1,9 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createApp } from '../src/app.js';
-import { games } from '../src/store.js';
-import { W, H, draw, sceneIds } from '../public/scenes.js';
 
 let server, url, dir;
 before(async () => {
@@ -23,22 +21,29 @@ const get = (path, init) => fetch(url + path, init);
 const order = (body, type = 'application/json') =>
   get('/api/orders', { method: 'POST', body, headers: { 'Content-Type': type } });
 
-test('mỗi game có ảnh cảnh khớp với mã vẽ', async () => {
-  for (const id of sceneIds) {
-    const res = await get(`/art/${id}.png`);
-    assert.equal(res.headers.get('content-type'), 'image/png', id);
-    assert.equal(draw(id, 0).length, W * H * 4);
-    // không còn điểm ảnh nào bị bỏ trống
-    assert.ok(draw(id, 2.5).every((v, i) => i % 4 !== 3 || v === 255), id);
-  }
-  assert.deepEqual([...sceneIds].sort(), games.map((g) => g.id).sort());
+test('ảnh trong public/shots được dùng, thiếu thì hiện khung giữ chỗ', async () => {
+  const bare = await (await get('/')).text();
+  assert.match(bare, /Chỗ đặt ảnh: den-long-cuoi-cung\.jpg/);
+
+  const publicDir = await mkdtemp(join(tmpdir(), 'pub-'));
+  await mkdir(join(publicDir, 'shots'));
+  await writeFile(join(publicDir, 'shots', 'rung-biet-noi.webp'), 'x');
+  const other = createApp({ dataDir: dir, publicDir });
+  await new Promise((done) => other.listen(0, done));
+  const base = `http://localhost:${other.address().port}`;
+  const html = await (await fetch(`${base}/game/rung-biet-noi`)).text();
+  const src = /\/shots\/rung-biet-noi\.webp\?v=\w+/.exec(html)?.[0];
+  assert.ok(src);
+  assert.equal((await fetch(base + src)).headers.get('content-type'), 'image/webp');
+  other.close();
+  await rm(publicDir, { recursive: true, force: true });
 });
 
 test('trang chủ và trang game dựng sẵn ở máy chủ', async () => {
   const home = await (await get('/')).text();
   assert.match(home, /Đèn Lồng Cuối Cùng/);
   const game = await (await get('/game/rung-biet-noi')).text();
-  assert.match(game, /<h1>Rừng Biết Nói<\/h1>/);
+  assert.match(game, /<h1 id="hero-title">Rừng Biết Nói<\/h1>/);
   assert.equal((await get('/game/khong-co')).status, 404);
 });
 
@@ -83,7 +88,7 @@ test('nén, cache và header bảo vệ', async () => {
 });
 
 test('không lộ tệp ngoài public', async () => {
-  for (const path of ['/server.js', '/%2e%2e/package.json', '/var/orders.jsonl', '/constructor', '/fonts/OFL-be-vietnam-pro.txt']) {
+  for (const path of ['/server.js', '/%2e%2e/package.json', '/var/orders.jsonl', '/constructor', '/fonts/OFL-archivo.txt', '/shots/README.md']) {
     assert.equal((await get(path)).status, 404, path);
   }
 });

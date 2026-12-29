@@ -10,7 +10,6 @@
   },
   "scripts": {
     "start": "node server.js",
-    "art": "node scripts/art.mjs",
     "build": "node scripts/build.mjs",
     "lint": "eslint .",
     "test": "node --test \"test/*.test.js\"",
@@ -20,8 +19,8 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
-    "@fontsource/be-vietnam-pro": "6.0.1",
-    "@fontsource/bungee": "6.0.1",
+    "@fontsource/archivo": "5.3.1",
+    "@fontsource/archivo-narrow": "5.3.1",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "globals": "17.15.1",

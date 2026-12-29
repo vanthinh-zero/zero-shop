@@ -12,6 +12,8 @@ const types = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
 };
@@ -19,7 +21,7 @@ const HTML = 'text/html; charset=utf-8';
 const JSON_TYPE = 'application/json; charset=utf-8';
 
 const encode = (body, type) =>
-  type === 'font/woff2' || type === 'image/png' || body.length < 600
+  type === 'font/woff2' || /^image\/(png|jpeg|webp)$/.test(type) || body.length < 600
     ? {}
     : { br: brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }), gzip: gzipSync(body) };
 
@@ -77,6 +79,11 @@ export function createApp({
 } = {}) {
   const files = loadAssets(publicDir);
   const assets = (path) => `${path}?v=${files.get(path)?.hash ?? '0'}`;
+  // Ảnh game nào có trong public/shots/ thì dùng, chưa có thì trang hiện khung giữ chỗ.
+  assets.shot = (id) => {
+    const path = ['jpg', 'webp', 'png'].map((ext) => `/shots/${id}.${ext}`).find((p) => files.has(p));
+    return path ? assets(path) : null;
+  };
   const allowOrder = createLimiter(orderLimit, 60_000);
 
   function send(req, res, status, body, type, headers = {}, ready) {
@@ -130,7 +137,7 @@ export function createApp({
       if (path === '/api/games') return json(req, res, 200, games);
       if (path === '/api/search') {
         const list = searchGames(query);
-        return json(req, res, 200, { count: list.length, html: results(list) });
+        return json(req, res, 200, { count: list.length, html: results(list, assets) });
       }
       if (path === '/') return send(req, res, 200, homePage({ assets, query, list: searchGames(query) }), HTML);
 

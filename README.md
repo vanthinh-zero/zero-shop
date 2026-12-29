@@ -1,6 +1,6 @@
 # Zero Shop
 
-Web bán game bản demo: xem cảnh game chạy động, tìm (không cần gõ dấu), lọc, sắp xếp, giỏ hàng và đặt đơn thử.
+Web bán game bản demo: xem ảnh game cỡ lớn, tìm (không cần gõ dấu), lọc, sắp xếp, giỏ hàng và đặt đơn thử.
 Game là hư cấu. **Không thu tiền, không gửi key.**
 
 ## Chạy
@@ -10,6 +10,9 @@ Game là hư cấu. **Không thu tiền, không gửi key.**
     npm run build && NODE_ENV=production npm start
 
 Cần Node 22 trở lên. Biến môi trường: `PORT`, `DATA_DIR` (nơi ghi `orders.jsonl`), `NODE_ENV`.
+
+## Ảnh game
+Xem `public/shots/README.md`.
 
 ## Kiểm tra
 
@@ -23,5 +26,5 @@ Test trình duyệt cần Chromium. Ngoài Claude Code Cloud, chạy `npx playwr
 - Chạy sau proxy HTTPS và giới hạn tần suất ở proxy (giới hạn hiện tại tính theo địa chỉ kết nối)
 
 ## Phần của bên thứ ba
-Font Be Vietnam Pro (OFL, giấy phép trong `public/fonts/`).
+Font Archivo và Archivo Narrow (OFL, giấy phép trong `public/fonts/`).
 Skill trong `.claude/skills/` giữ giấy phép của tác giả.

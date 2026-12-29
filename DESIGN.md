@@ -1,21 +1,21 @@
 # Thiết kế: Zero Shop
 
-Một câu: khung trang im lặng, mọi màu sắc và chuyển động thuộc về game.
+Hướng do người dùng chọn: theo bố cục và không khí của https://fitosauna.com/ (ảnh điện ảnh tràn viền,
+nền kem, ít chữ). Không sao chép ảnh, logo hay lời của họ.
 
 ## Màu
-`#000` chữ và nút, `#fff` nền, `#666` chữ phụ, `#e4e4e4` vạch chia, `#c40000` chỉ cho phần trăm giảm giá.
-Không thêm màu thương hiệu; màu đến từ tranh.
+`#fcf6ec` nền kem, `#f4ede2` mảng phụ, `#0d0b08` mực, `#6d655a` chữ phụ, `#d9d0c2` vạch. Màu còn lại đến từ ảnh.
 
 ## Chữ
-Một họ: Be Vietnam Pro 400 và 700, tự host. Viết hoa kiểu câu.
-
-## Hình
-- Mỗi game là một cảnh pixel 320×180 vẽ bằng mã trong `public/scenes.js`, phóng to với `image-rendering: pixelated`.
-- Sau khi sửa cảnh, chạy `npm run art` để xuất lại PNG trong `public/art/`.
-- Cảnh chạy 12 hình/giây: màn lớn luôn chạy, ảnh nhỏ chỉ chạy khi được trỏ hoặc focus.
-- `prefers-reduced-motion`: đứng yên.
+Archivo 400 cho tiêu đề và thân bài; Archivo Narrow 600 in hoa cho nút và nhãn ngắn. Tự host.
 
 ## Bố cục
-- Trang chủ: một màn lớn, chú thích, dải sáu ảnh để đổi game, rồi danh sách dạng hàng.
-- Ở 1280×720, cảnh, giá và nút mua nằm trong màn hình đầu.
-- Góc 2px. Không bóng đổ, không viên thuốc, không khẩu hiệu, không mục "3 bước".
+- Đầu trang: cụm nút trái, tên shop giữa, giỏ phải; trong suốt trên ảnh, kính mờ khi đã cuộn.
+- Màn đầu: ảnh một game choán màn hình, tên, một câu, giá và nút mua ở đáy.
+- Chia đôi: tiêu đề và bộ lọc đứng yên bên trái, ảnh lớn xếp chồng bên phải.
+- Kết: ảnh tràn viền với một thẻ kem ở giữa.
+- Nút vuông, viền 1px. Không bo góc, không bóng đổ.
+
+## Ảnh
+`public/shots/<mã game>.jpg|webp|png`, ảnh ngang từ 1920×1080. Thiếu thì hiện khung giữ chỗ ghi tên tệp.
+Không tự vẽ tranh thay ảnh.
