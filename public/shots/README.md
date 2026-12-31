@@ -1,13 +1,6 @@
-# Ảnh game
+# Hình ảnh WIND
 
-Đặt ảnh vào thư mục này, tên tệp trùng mã game. Nhận `.jpg`, `.webp`, `.png`.
-Ảnh ngang, nên từ 1920×1080. Khởi động lại máy chủ (và `npm run build` nếu chạy bản production).
+- `wind.png` là tranh bìa riêng cho Zero Shop, tạo bằng ImageGen.
+- Sáu ảnh WebP chụp trực tiếp từ canvas của wind-game ở chế độ `index.html?preview`, lưu nén không mất dữ liệu. Các ảnh gồm Phố Mưa, trận Cần Trục Số 4, Buồng giam 07, phòng 404, Ga Treo và Cầu vượt Đông.
 
-- `den-long-cuoi-cung.jpg`
-- `bien-sao-ri-set.jpg`
-- `quan-pho-nua-dem.jpg`
-- `duong-dua-mua-lu.jpg`
-- `kiem-khach-giay.jpg`
-- `rung-biet-noi.jpg`
-
-Chỉ dùng ảnh bạn có quyền sử dụng.
+Thứ tự và chú thích nằm trong `src/views.js`. Khi thay ảnh, chạy lại bước build nếu dùng dist và khởi động lại máy chủ.

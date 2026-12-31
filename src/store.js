@@ -15,14 +15,13 @@ export const sorts = {
   desc: { label: 'Giá cao trước', compare: (a, b) => b.finalPrice - a.finalPrice },
 };
 
-// Bỏ dấu để gõ "den long" vẫn ra "Đèn Lồng".
 export const fold = (text) =>
   text.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase().trim();
 
 export function searchGames({ q = '', genre = '', sort = '' } = {}) {
   const needle = fold(q);
   return games
-    .filter((g) => (!genre || g.genre === genre) && fold(g.title).includes(needle))
+    .filter((g) => (!genre || g.genre === genre) && fold(g.title + ' ' + g.subtitle).includes(needle))
     .sort((Object.hasOwn(sorts, sort) ? sorts[sort] : sorts['']).compare);
 }
 
@@ -35,17 +34,16 @@ export function createOrder(input) {
     throw new OrderError('Email chưa đúng. Ví dụ: ban@vidu.com');
   }
   if (!Array.isArray(input.items) || input.items.length === 0) {
-    throw new OrderError('Phiếu đang trống. Hãy chọn ít nhất một đĩa.');
+    throw new OrderError('Giỏ hàng đang trống.');
   }
   const items = [...new Set(input.items)].map((id) => {
     const game = findGame(id);
-    if (!game) throw new OrderError('Phiếu có đĩa không còn trên kệ. Hãy bỏ ra rồi thử lại.');
+    if (!game) throw new OrderError('Game không còn trong cửa hàng.');
     return { id: game.id, title: game.title, price: game.finalPrice };
   });
   return {
     id: randomUUID(),
     createdAt: new Date().toISOString(),
-    email,
     items,
     total: items.reduce((sum, item) => sum + item.price, 0),
   };

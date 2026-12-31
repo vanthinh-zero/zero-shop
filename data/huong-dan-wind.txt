@@ -1,0 +1,16 @@
+WIND — Những ngôi nhà quên đường về
+Hướng dẫn chơi · Zero Shop
+
+Đây là hướng dẫn trong luồng mua thử. Bản game được cung cấp riêng.
+
+Trên Windows, giải nén thư mục game rồi mở index.html bằng Chrome hoặc Edge.
+Giữ nguyên thư mục game và dùng cùng trình duyệt để chơi tiếp.
+
+A / D hoặc phím mũi tên trái, phải    Di chuyển
+Space hoặc ↑                          Nhảy, bấm lần nữa để nhảy đôi
+S hoặc ↓                              Xuống bệ mỏng
+Shift hoặc K                          Lướt
+J                                     Chém, bấm liên tiếp để nối đòn
+W + J                                 Hất đối thủ lên không
+L                                     Đỡ, sau đó bấm J để phản công
+T                                     Đổi vũ khí

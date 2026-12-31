@@ -1,56 +1,12 @@
 [
- {
-  "id": "den-long-cuoi-cung",
-  "title": "Đèn Lồng Cuối Cùng",
-  "genre": "Phiêu lưu",
-  "price": 189000,
-  "sale": 0,
-  "desc": "Mang đèn đi qua một ngôi làng không bao giờ sáng.",
-  "story": "Đi bộ, thắp lại đèn từng nhà và nói chuyện với người còn thức. Dầu có hạn, nên bạn phải chọn nhà nào được thắp trước."
- },
- {
-  "id": "bien-sao-ri-set",
-  "title": "Biển Sao Rỉ Sét",
-  "genre": "Chiến thuật",
-  "price": 320000,
-  "sale": 25,
-  "desc": "Chỉ huy đội tàu thu gom phế liệu quanh các hành tinh chết.",
-  "story": "Đánh theo lượt. Tàu lắp từ đồ nhặt được, mỗi mảnh có điểm yếu riêng và hỏng là mất hẳn."
- },
- {
-  "id": "quan-pho-nua-dem",
-  "title": "Quán Phở Nửa Đêm",
-  "genre": "Mô phỏng",
-  "price": 99000,
-  "sale": 0,
-  "desc": "Mở quán phở chỉ bán sau mười hai giờ đêm.",
-  "story": "Ninh nước, trụng bánh, nhớ khẩu vị khách quen. Làm đúng thì khách ngồi lại kể chuyện."
- },
- {
-  "id": "duong-dua-mua-lu",
-  "title": "Đường Đua Mùa Lũ",
-  "genre": "Đua xe",
-  "price": 250000,
-  "sale": 40,
-  "desc": "Đua xuồng máy giữa phố ngập.",
-  "story": "Lách cột điện, nhảy sóng, lấy tiền thưởng độ máy."
- },
- {
-  "id": "kiem-khach-giay",
-  "title": "Kiếm Khách Giấy",
-  "genre": "Hành động",
-  "price": 210000,
-  "sale": 10,
-  "desc": "Đấu kiếm giữa hai hình nhân bằng giấy.",
-  "story": "Mỗi nhát chém để lại nếp gấp làm đổi tầm đánh. Trận ngắn, ai rách trước thì thua."
- },
- {
-  "id": "rung-biet-noi",
-  "title": "Rừng Biết Nói",
-  "genre": "Giải đố",
-  "price": 129000,
-  "sale": 0,
-  "desc": "Giải đố để tìm đường ra khỏi khu rừng.",
-  "story": "Mỗi cây hỏi một câu. Trả lời sai thì đường mòn đổi chỗ, nên nhớ mà vẽ bản đồ."
- }
+  {
+    "id": "wind",
+    "title": "WIND",
+    "subtitle": "Những ngôi nhà quên đường về",
+    "price": 99000,
+    "sale": 0,
+    "genre": "Hành động",
+    "desc": "Cùng chim én Wind băng qua thành phố sau bão, chiến đấu và tìm đường đưa những người mắc kẹt trở về nhà.",
+    "story": "Ở cổng khu nhà, máy quét báo Phong đã về lúc 23 giờ 14. Vậy ai vừa bước qua cổng? Cùng Wind, chú én máy cứu hộ của khu B, lần theo những dấu vết từ căn phòng 404."
+  }
 ]

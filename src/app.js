@@ -1,6 +1,5 @@
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
-import { appendFile, mkdir } from 'node:fs/promises';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { brotliCompressSync, gzipSync, constants } from 'node:zlib';
@@ -71,15 +70,17 @@ async function readJson(req) {
 }
 
 export function createApp({
-  dataDir = process.env.DATA_DIR || join(root, 'var'),
   publicDir = process.env.NODE_ENV === 'production' && existsSync(join(root, 'dist'))
     ? join(root, 'dist')
     : join(root, 'public'),
   orderLimit = 10,
 } = {}) {
   const files = loadAssets(publicDir);
+  files.set('/huong-dan-wind.txt', {
+    body: readFileSync(join(root, 'data', 'huong-dan-wind.txt')),
+    type: 'text/plain; charset=utf-8',
+  });
   const assets = (path) => `${path}?v=${files.get(path)?.hash ?? '0'}`;
-  // Ảnh game nào có trong public/shots/ thì dùng, chưa có thì trang hiện khung giữ chỗ.
   assets.shot = (id) => {
     const path = ['jpg', 'webp', 'png'].map((ext) => `/shots/${id}.${ext}`).find((p) => files.has(p));
     return path ? assets(path) : null;
@@ -100,9 +101,8 @@ export function createApp({
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'X-Frame-Options': 'DENY',
-      // style 'unsafe-inline' chỉ để dùng thuộc tính style="--bg:…" do máy chủ sinh ra.
       'Content-Security-Policy':
-        "default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
       ...(encoding && { 'Content-Encoding': encoding }),
       ...headers,
     });
@@ -122,9 +122,7 @@ export function createApp({
           return json(req, res, 429, { error: 'Đặt hơi nhanh. Chờ một phút rồi thử lại.' });
         }
         const order = createOrder(await readJson(req));
-        await mkdir(dataDir, { recursive: true });
-        await appendFile(join(dataDir, 'orders.jsonl'), `${JSON.stringify(order)}\n`, { mode: 0o600 });
-        return json(req, res, 201, order);
+        return json(req, res, 201, { ...order, mode: 'preview' });
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') return json(req, res, 405, { error: 'Không hỗ trợ.' });
 
