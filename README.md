@@ -28,4 +28,4 @@ Test trình duyệt cần Chromium. Ngoài Claude Code Cloud, chạy `npx playwr
 
 ## Phần của bên thứ ba
 Font Archivo và Archivo Narrow (OFL, giấy phép trong `public/fonts/`).
-Skill trong `.claude/skills/` giữ giấy phép của tác giả.
+Skill `frontend-design` trong `.claude/skills/` giữ giấy phép của tác giả.

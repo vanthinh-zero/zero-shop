@@ -24,6 +24,5 @@ Web bán game bản demo, tiếng Việt. Node 22, không có phụ thuộc lúc
 7. Không bịa đánh giá, số liệu, chứng nhận, tính năng.
 
 ## Skill và công cụ (đã ghim trong repo)
-- `.claude/skills/`: frontend-design, design-taste-frontend (bản gọn 2.6.0), impeccable, ui-ux-pro-max và các skill đi kèm
-- `.claude/settings.json`: design hook của impeccable chạy sau Edit/Write và khi dừng; lần đầu tải engine từ GitHub Releases, có đối chiếu checksum
+- `.claude/skills/frontend-design`: chỉ có văn bản, không kèm script
 - `.mcp.json`: Playwright MCP 0.0.88 qua `scripts/playwright-mcp.sh`
